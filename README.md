@@ -97,7 +97,7 @@ Run a single-node cluster from source and exchange messages. Every listener bind
 
 ### Prerequisites
 
-- Git and a Rust toolchain installed through [rustup](https://rustup.rs); the repository pins Rust 1.95.0 in `rust-toolchain.toml`
+- Git and a Rust toolchain installed through [rustup](https://rustup.rs); the repository pins Rust 1.95.0 in [`rust-toolchain.toml`](rust-toolchain.toml)
 - A C/C++ build toolchain for native dependencies: MSVC Build Tools on Windows, Xcode Command Line Tools on macOS, or GCC/Clang on Linux
 - Free TCP ports `9876`, `10909`, `10911` and `10912`, and about 1.5 GB of disk space for the Broker's preallocated store files
 
@@ -342,6 +342,8 @@ ghcr.io/mxsm/rocketmq-rust/<component>:<version>
 The components are `namesrv`, `broker`, `controller`, `proxy`, `mcp`, `dashboard-web-backend`, `dashboard-web-frontend`, `sre-control-plane`, `sre-connector`, `sre-executor`, `sre-execution-agent`, `sre-probe` and `sre-ui`. Images ship without deployment configuration: a core service reads `/etc/rocketmq/<component>.toml` and keeps its data under `/var/lib/rocketmq`, so mount both. See the [release and image guide](rocketmq-doc/en/releasing.md) for details.
 
 ## 🧪 Build & Validation
+
+See the [workspace manifest](Cargo.toml) for crate membership and the [scripts guide](scripts/README.md) for repository checks.
 
 Cargo selects packages by name, so use `rocketmq-client-rust` for the `rocketmq-client` directory.
 
