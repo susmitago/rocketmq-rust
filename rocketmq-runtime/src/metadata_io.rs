@@ -1315,8 +1315,11 @@ impl MetadataIoActor {
         }
     }
 
-    /// Assigns the next process-lifetime generation, accepts the immutable
-    /// snapshot, and waits for durable completion using one absolute deadline.
+    /// Assigns the next owner-lifetime generation and submits the immutable
+    /// snapshot. An accepted snapshot is awaited until it is durable, within the
+    /// same absolute deadline.
+    ///
+    /// Generation values have the scope described in [`Self::submit_next`].
     ///
     /// # Errors
     ///
